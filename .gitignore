@@ -1,0 +1,17 @@
+# 忽略数据集目录（根据你的实际情况调整名称）
+UCRDatasets/
+Dataset/
+SeasonalRatio/
+# 忽略Python缓存目录
+__pycache__/
+# 忽略其他可能的大型数据文件或临时文件，例如：
+# *.pkl
+# *.h5
+# *.npy
+# *.csv # 如果DataDimensions.csv很大，也可以考虑忽略，或者确保它很小且必要
+# 忽略IDE或编辑器生成的文件，例如：
+.vscode/
+.idea/
+*.swp
+*.egg-info/
+# 忽略虚拟环境目录（如果你有的话）

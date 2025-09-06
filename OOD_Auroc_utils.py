@@ -90,14 +90,14 @@ def label_ratio(ratio_dict):
     
 def tpr_fpr(ratio_ref, ratio_elements, ratio_labels, th):
     predicted_ood = is_OOD(ratio_ref, ratio_elements,  method='var', var_factor=th)
-    tn, fp, fn, tp = cm(ratio_labels, predicted_ood, [-1,1]).ravel()
+    tn, fp, fn, tp = cm(ratio_labels, predicted_ood, labels=[-1, 1]).ravel()
     tpr = tp / (tp+fn)
     fpr = fp / (fp+tn)
     return fpr, tpr
 
 def precision_recall(ratio_ref, ratio_elements, ratio_labels, th):
     predicted_ood = is_OOD(ratio_ref, ratio_elements,  method='var', var_factor=th)
-    tn, fp, fn, tp = cm(ratio_labels, predicted_ood, [-1,1]).ravel()
+    tn, fp, fn, tp = cm(ratio_labels, predicted_ood, labels=[-1, 1]).ravel()
     # if tp==0:
     #     return 0, 0
     P = tp / (tp+fp)
@@ -109,7 +109,7 @@ def get_best_th(ratio_ref, ratio_elements, ratio_labels, th_range=[0,15], th_ste
     best_th = -np.inf
     for th in np.arange(th_range[0], th_range[1], th_step):
         predicted_ood = is_OOD(ratio_ref, ratio_elements,  method='var', var_factor=th)
-        tn, fp, fn, tp = cm(ratio_labels, predicted_ood, [-1,1]).ravel()
+        tn, fp, fn, tp = cm(ratio_labels, predicted_ood, labels=[-1, 1]).ravel()
         tpr = tp / (tp+fn)
         fpr = fp / (fp+tn)
         score = tpr-fpr
